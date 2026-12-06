@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FocusFlow — Pomodoro Timer</title>
+  <meta name="description" content="A distraction-free Pomodoro timer with daily session tracking. No dependencies, no account, no noise.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="logo">◉</div>
+      <h1>FocusFlow</h1>
+      <p class="tagline">Work in sprints. Rest on purpose.</p>
+    </header>
+
+    <nav class="modes" aria-label="Timer mode">
+      <button type="button" data-mode="focus" class="active">Focus</button>
+      <button type="button" data-mode="short">Short break</button>
+      <button type="button" data-mode="long">Long break</button>
+    </nav>
+
+    <div class="dial">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7c5cff"/>
+            <stop offset="1" stop-color="#00d4ff"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="120" cy="120" r="108"/>
+        <circle class="progress" cx="120" cy="120" r="108"/>
+      </svg>
+      <div class="readout">
+        <div class="time" id="time">25:00</div>
+        <div class="phase" id="phase">Ready to focus</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="toggle" class="primary">Start</button>
+      <button type="button" id="reset" class="ghost">Reset</button>
+    </div>
+
+    <div class="stats">
+      <div><strong id="sessions">0</strong><span>sessions today</span></div>
+      <div><strong id="minutes">0</strong><span>minutes focused</span></div>
+    </div>
+
+    <p class="hint"><kbd>Space</kbd> start / pause &nbsp;·&nbsp; <kbd>R</kbd> reset</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
